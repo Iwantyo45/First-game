@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>War Strategy Game</title>
+
+<style>
+  body {
+    background: #0b0b0b;
+    color: #00ffcc;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  .country {
+    border: 2px solid #00ffcc;
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+    width: 200px;
+  }
+
+  button {
+    background: #00ffcc;
+    color: black;
+    border: none;
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #00ccaa;
+  }
+
+  #log {
+    margin-top: 20px;
+    color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🌍 War Strategy Game</h1>
+
+<div class="country">
+  <h2>🇩🇪 Deutschland (Du)</h2>
+  <p>🪖 Armee: <span id="pArmy"></span></p>
+  <p>💰 Geld: <span id="pMoney"></span></p>
+</div>
+
+<div class="country">
+  <h2>🇫🇷 Frankreich</h2>
+  <p>🪖 Armee: <span id="eArmy"></span></p>
+</div>
+
+<br>
+
+<button onclick="attack()">⚔️ Krieg führen</button>
+<button onclick="nextRound()">⏭️ Nächste Runde</button>
+
+<div id="log"></div>
+
+<script>
+  let player = {
+    army: 100,
+    money: 300
+  };
+
+  let enemy = {
+    army: 90
+  };
+
+  function update() {
+    document.getElementById("pArmy").textContent = player.army;
+    document.getElementById("pMoney").textContent = player.money;
+    document.getElementById("eArmy").textContent = enemy.army;
+  }
+
+  function attack() {
+    if (player.army <= 0 || enemy.army <= 0) {
+      document.getElementById("log").innerHTML = "❌ Spiel beendet!";
+      return;
+    }
+
+    let playerPower = Math.random() * player.army;
+    let enemyPower = Math.random() * enemy.army;
+
+    if (playerPower > enemyPower) {
+      enemy.army -= 20;
+      document.getElementById("log").innerHTML = "✅ Du hast die Schlacht gewonnen!";
+    } else {
+      player.army -= 20;
+      document.getElementById("log").innerHTML = "❌ Du hast die Schlacht verloren!";
+    }
+
+    checkGameOver();
+    update();
+  }
+
+  function nextRound() {
+    player.money += 100;
+    player.army += 10;
+    document.getElementById("log").innerHTML = "🔁 Neue Runde: +100 Geld, +10 Armee";
+    update();
+  }
+
+  function checkGameOver() {
+    if (enemy.army <= 0) {
+      document.getElementById("log").innerHTML = "🏆 DU HAST DEN KRIEG GEWONNEN!";
+    }
+    if (player.army <= 0) {
+      document.getElementById("log").innerHTML = "💀 DU HAST VERLOREN!";
+    }
+  }
+
+  update();
+</script>
+
+</body>
+</html>
